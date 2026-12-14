@@ -17,7 +17,7 @@ def get_db():
         password=os.environ.get('DB_PASSWORD') or os.environ.get('MYSQL_ADDON_PASSWORD'),
         database=os.environ.get('DB_NAME') or os.environ.get('MYSQL_ADDON_DB'),
         port=int(os.environ.get('DB_PORT') or os.environ.get('MYSQL_ADDON_PORT') or 3306),
-        connection_timeout=10
+        connection_timeout=60
     )
 
 def login_required(f):

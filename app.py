@@ -6,15 +6,18 @@ import socket
 from functools import wraps
 
 app = Flask(__name__)
-app.secret_key = 'qrlab_secret_2024'
+app.secret_key = os.environ.get('SECRET_KEY', 'change-me-in-render-env')
 
 def get_db():
+    # Reads DB settings from environment variables (set them in Render).
+    # Clever Cloud add-on names (MYSQL_ADDON_*) are supported as fallback.
     return mysql.connector.connect(
-        host="brwvcod6w5wihegpcl5u-mysql.services.clever-cloud.com",
-        user="up7j4qriyyjqvsfe",
-        password="gjkQCWk577CCY7GMpE0G",
-        database="brwvcod6w5wihegpcl5u",
-        port=3306
+        host=os.environ.get('DB_HOST') or os.environ.get('MYSQL_ADDON_HOST'),
+        user=os.environ.get('DB_USER') or os.environ.get('MYSQL_ADDON_USER'),
+        password=os.environ.get('DB_PASSWORD') or os.environ.get('MYSQL_ADDON_PASSWORD'),
+        database=os.environ.get('DB_NAME') or os.environ.get('MYSQL_ADDON_DB'),
+        port=int(os.environ.get('DB_PORT') or os.environ.get('MYSQL_ADDON_PORT') or 3306),
+        connection_timeout=10
     )
 
 def login_required(f):

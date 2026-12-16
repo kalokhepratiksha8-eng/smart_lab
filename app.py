@@ -17,7 +17,7 @@ def get_db():
         password=os.environ.get('DB_PASSWORD') or os.environ.get('MYSQL_ADDON_PASSWORD'),
         database=os.environ.get('DB_NAME') or os.environ.get('MYSQL_ADDON_DB'),
         port=int(os.environ.get('DB_PORT') or os.environ.get('MYSQL_ADDON_PORT') or 3306),
-        connection_timeout=60
+        connection_timeout=25
     )
 
 def login_required(f):
@@ -552,4 +552,4 @@ def lab_confidential():
                                error="Server error. Please try again later.")
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
